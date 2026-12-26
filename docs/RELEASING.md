@@ -45,7 +45,7 @@ Until steps 2 and 4 are both done, tags only publish on GitHub.
 
 ## Releasing a version
 
-1. Everything merged on `main`, CI green, the in-game checklist passed (`docs/checklists/`).
+1. Everything merged on `main`, the tests green on the computer (no workflow runs them), the in-game checklist passed (`docs/checklists/`).
 2. Update `CHANGELOG.md` (move *Unreleased* under the new version) and the README and wiki status in a normal pull request.
 3. Tag the merge commit and push the tag (as in the test above, with the real version).
 4. Watch the run in the Actions tab, then open the GitHub Release (and CurseForge) and download the zip once: the folder must be `AzerothGuildFinder/` with the TOC inside.

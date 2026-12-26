@@ -17,7 +17,7 @@ Every step or fix PR updates the CHANGELOG, the affected docs and the affected w
 ([CONTRIBUTING.md](../CONTRIBUTING.md), section 5). The wiki is never edited on GitHub: it is published from `docs/wiki/`.
 
 - [ ] I have read and agree to the [Licensing of contributions](../CONTRIBUTING.md#licensing-of-contributions) (GPL-3.0); external contributors signed off their commits (`git commit -s`).
-- [ ] The checks pass: `python -I -X utf8 tools/check_docs.py` (and the addon tests, when present). CI must be green before merging.
+- [ ] The checks pass on my computer (no workflow runs them): `python -I -X utf8 tools/check_docs.py`, `python -I -X utf8 tools/check_package.py` and `python -X utf8 Tests/run_tests.py`.
 - [ ] `CHANGELOG.md` is updated in the "Unreleased" section.
 - [ ] The docs are updated: `docs/specs/` if behaviour changed, an ADR in `docs/adr/` if a decision changed (and the ADR index), `README.md` **and** `README.it.md` for features, commands and status.
 - [ ] **The wiki pages in `docs/wiki/` are updated for any user-visible change.**

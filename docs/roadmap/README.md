@@ -40,7 +40,7 @@ M0 can change the plan: if Blizzard's Club Finder works on Forever (check S1), M
 ## Definition of done (every step)
 
 - [ ] The acceptance criteria of the step are met.
-- [ ] `python -I -X utf8 tools/check_docs.py` and, from M1.2 on, `python -I -X utf8 Tests/run_tests.py` pass locally and in CI.
+- [ ] `python -I -X utf8 tools/check_docs.py` and, from M1.2 on, `python -I -X utf8 Tests/run_tests.py` pass locally (no workflow runs them).
 - [ ] `CHANGELOG.md` ("Unreleased"), the affected specs and ADRs, both READMEs when features or status change, and `docs/wiki/` for anything a user can see are updated in the same pull request.
 - [ ] The pull request lists what was **not** verified in the real client.
 - [ ] No personal data; every new API is checked against the Forever dump and guarded by Compat.

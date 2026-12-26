@@ -1,4 +1,4 @@
-"""Downloads the libraries pinned in .pkgmeta into AzerothGuildFinder/Libs/ for local development and CI.
+"""Downloads the libraries pinned in .pkgmeta into AzerothGuildFinder/Libs/ for local development.
 
 .pkgmeta is the single source of truth: every entry under `externals:` is a GitHub repository at a tag, extracted
 whole into the folder named by the entry. Releases use the BigWigs packager, which reads the same file.

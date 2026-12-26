@@ -1,21 +1,21 @@
-"""Ship a finished step: commit, push, pull request, wait for CI, squash merge (ADR 0013).
+"""Ship a finished step: commit, push, pull request, wait for the checks, squash merge (ADR 0013).
 
 The owner authorised this automation: a milestone step (or a fix) is merged into main without waiting for a manual
-review, but ONLY when the local checks and the required CI checks are green. On any failure the script stops and
-leaves the pull request open, with the reason printed.
+review, but ONLY when the local checks and the checks of the pull request are green (no workflow runs the tests: they
+run here). On any failure the script stops and leaves the pull request open, with the reason printed.
 
 Usage, from the repository root, on the step branch (never on main):
   python -I -X utf8 tools/ship_step.py --title "M1: transport and codec" --body-file pr.md [--commit "message"]
   --commit "message"   commit every pending change first (git add -A) with this message
-  --no-merge           stop after the pull request is open and CI is green
+  --no-merge           stop after the pull request is open and its checks are green
   --dry-run            print what would happen, change nothing
 
 Steps:
   1. refuses to run on main or with a dirty tree (unless --commit);
-  2. runs the local checks: tools/check_docs.py and, when it exists, Tests/run_tests.py;
+  2. runs the local checks: tools/check_docs.py, tools/check_package.py and, when it exists, Tests/run_tests.py;
   3. merges origin/main into the branch if main moved (a conflict stops the script);
   4. pushes the branch and opens the pull request (or reuses the open one);
-  5. waits for the CI checks of the pull request (gh pr checks --watch);
+  5. waits for the checks of the pull request, the Docs rule (gh pr checks --watch);
   6. squash merges with --delete-branch and the noreply address as merge author, then updates the local main and
      stops if the merge commit carries any other author address.
 The wiki is published by the "Wiki sync" workflow after the merge, not by this script.
@@ -49,10 +49,11 @@ def out(cmd):
 
 def local_checks(dry):
     run([sys.executable, "-I", "-X", "utf8", "tools/check_docs.py"], capture=False, dry=dry)
+    run([sys.executable, "-I", "-X", "utf8", "tools/check_package.py"], capture=False, dry=dry)
     tests = os.path.join(ROOT, "Tests", "run_tests.py")
     if os.path.isfile(tests):
-        # No -I here: lupa may live in the user's site-packages, which isolated mode ignores (CI installs it system-wide
-        # and does use -I). The tests fetch the libraries themselves when they are missing.
+        # No -I here: lupa may live in the user's site-packages, which isolated mode ignores. The tests fetch the
+        # libraries themselves when they are missing.
         run([sys.executable, "-X", "utf8", tests], capture=False, dry=dry)
 
 
@@ -76,7 +77,7 @@ def wait_for_checks(number):
         time.sleep(10)
     proc = subprocess.run(["gh", "pr", "checks", number, "--watch", "--fail-fast", "--interval", "15"], cwd=ROOT)
     if proc.returncode != 0:
-        sys.exit(f"Stopped: the CI checks of pull request #{number} are not green. The pull request stays open.")
+        sys.exit(f"Stopped: the checks of pull request #{number} are not green. The pull request stays open.")
 
 
 def main(argv):
@@ -115,11 +116,11 @@ def main(argv):
     run(["git", "push", "-u", "origin", branch], dry=dry)
     number = open_pr(branch, a.title, a.body_file, dry)
     if dry:
-        print("(dry run) would wait for CI and squash merge")
+        print("(dry run) would wait for the checks and squash merge")
         return 0
     wait_for_checks(number)
     if a.no_merge:
-        print(f"CI is green. Pull request #{number} left open (--no-merge).")
+        print(f"The checks are green. Pull request #{number} left open (--no-merge).")
         return 0
     run(["gh", "pr", "merge", number, "--squash", "--delete-branch", "--author-email", MERGE_AUTHOR_EMAIL])
     run(["git", "switch", "main"], check=False)

@@ -7,7 +7,6 @@
 **Find your guild without leaving the game.**<br>
 A guild finder for **World of Warcraft: Forever**: browse guilds by language, activity, schedule and the classes they need, and apply with one click. Guild Masters publish a listing, officers manage the applications.
 
-[![CI](https://github.com/Finland6738/azeroth-guild-finder/actions/workflows/ci.yml/badge.svg)](https://github.com/Finland6738/azeroth-guild-finder/actions/workflows/ci.yml)
 [![License: GPL v3](https://img.shields.io/badge/license-GPL--3.0-blue.svg)](LICENSE)
 ![WoW Forever](https://img.shields.io/badge/WoW%20Forever-Interface%2016001-8b5a2b)
 ![Status](https://img.shields.io/badge/status-in%20development-orange)

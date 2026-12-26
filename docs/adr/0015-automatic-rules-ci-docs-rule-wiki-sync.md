@@ -20,3 +20,5 @@ Automated merges ([ADR 0013](0013-git-flow-and-automated-shipping.md)) are only 
 
 - Positive: no merge with failing checks; docs and wiki travel with the code.
 - Negative: a pull request that touches the addon needs a changelog entry and a doc (or the label).
+
+**Amendment (2026-12-26).** The owner decided that no workflow runs tests on a push or a pull request: `ci.yml` (job `Tests`, point 1) is deleted and `Tests` is no longer a required check (point 5; `Docs rule` stays). The gate is now the run on the computer before the pull request: `tools/ship_step.py` ([ADR 0013](0013-git-flow-and-automated-shipping.md)) runs `tools/check_docs.py`, `tools/check_package.py` and `Tests/run_tests.py`, then waits for the checks of the pull request; a pull request not shipped with it needs the same three commands run by hand ([CONTRIBUTING.md](../../CONTRIBUTING.md), section 4). What is lost is the run on Linux, where file names are case-sensitive; `Tests/run_tests.py` still fails on a TOC line whose case differs from the file.

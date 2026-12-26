@@ -7,7 +7,6 @@
 **Trova la tua gilda senza uscire dal gioco.**<br>
 Un cercagilde per **World of Warcraft: Forever**: cerca le gilde per lingua, attività, orari e classi cercate, e candidati con un clic. Il Guild Master pubblica l'annuncio, gli ufficiali gestiscono le candidature.
 
-[![CI](https://github.com/Finland6738/azeroth-guild-finder/actions/workflows/ci.yml/badge.svg)](https://github.com/Finland6738/azeroth-guild-finder/actions/workflows/ci.yml)
 [![License: GPL v3](https://img.shields.io/badge/license-GPL--3.0-blue.svg)](LICENSE)
 ![WoW Forever](https://img.shields.io/badge/WoW%20Forever-Interface%2016001-8b5a2b)
 ![Stato](https://img.shields.io/badge/stato-in%20sviluppo-orange)

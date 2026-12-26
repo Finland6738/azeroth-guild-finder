@@ -57,7 +57,7 @@ python -X utf8 Tests/run_tests.py          # all offline tests
 python -X utf8 Tests/run_tests.py reload   # only the tests whose name contains "reload"; -v adds tracebacks
 ```
 
-`check_docs.py` checks the addon TOC and `embeds.xml` (Interface 16001, every listed file exists), relative links, the wiki sidebar and links, the ADR index, personal data (emails and personal paths) and LF line endings. CI runs it and the offline tests on every pull request. CI runs the tests with `-I`; if lupa is in your user site-packages, leave `-I` out locally.
+`check_docs.py` checks the addon TOC and `embeds.xml` (Interface 16001, every listed file exists), relative links, the wiki sidebar and links, the ADR index, personal data (emails and personal paths) and LF line endings. **No workflow runs these checks or the tests**: run the commands above before every pull request (`tools/ship_step.py` runs the documentation check, the package check and the tests).
 
 **How the tests work** ([ADR 0019](docs/adr/0019-offline-tests-with-lupa-and-a-mock-client.md)): the runner loads a mock WoW client (`Tests/mock/`), then the real libraries and the addon files in TOC order, fires the login events, and runs every `Tests/test_*.lua`. Each test starts on a freshly built client. The libraries must be fetched first (`tools/fetch_libs.py`; the runner does it if they are missing).
 
@@ -101,7 +101,7 @@ end)
 
 - Options of `Sim.new`: `clients`, `latency` (seconds, or `{ min, max }`), `loss` (probability, or `function(from, to, entry)`), `seed`, `step`, `echo`, `ready`, `guild(i)`, `setup(Mock, i, client)`, `restrict`, `sync`, `onSend`, `onDeliver`; the full list is at the top of the file.
 - The catalog sync (`Net/Sync.lua`) starts by itself in every simulated client, as in the game: pass `sync = false` when a test counts the traffic of something else. Single-client tests never sync by themselves (`Sync.AUTO` is off); call `Sync:Request()` when a test needs it.
-- Lua 5.1's `math.random` is the C library's `rand()`: the same seed gives the same run on one system, but Windows and Linux (CI) draw different numbers. Wait for an event (`sim:advanceUntil`) rather than a fixed time when the outcome depends on random delays.
+- Lua 5.1's `math.random` is the C library's `rand()`: the same seed gives the same run on one system, but Windows and Linux draw different numbers. Wait for an event (`sim:advanceUntil`) rather than a fixed time when the outcome depends on random delays.
 - Messages from one client to another arrive in the order they were sent, as on the real server (AceComm needs it to put multipart messages back together); the latency is drawn per delivery, but never overtakes an earlier message of the same pair.
 - Per client: `c:slash`, `c:output()`, `c:addon()`, `c:reload()`, `c:restrict{ listenOnly, lockdown, restricted }`, `c:setGuild(name, rank)`, `c:setOnline(false)`, `c:stats()`. Per network: `sim:advance(s)`, `sim:advanceUntil(fn, limit)`, `sim:setLoss`, `sim:setLatency`, `sim:stats()`.
 - Listen to what a client receives with its own Bus: `c:addon().Bus:On("NET_MESSAGE", function(msg, sender, dist) ... end)`. Build the sender of a whisper with `c:fullName()`.
@@ -114,7 +114,7 @@ end)
 - Small commits with clear messages in English.
 - Every pull request updates **in the same PR**: `CHANGELOG.md` ("Unreleased"), the affected docs (specs, ADRs and the ADR index, both READMEs) and **the wiki pages in `docs/wiki/` for any user-visible change**. The *Docs rule* check enforces it for changes under `AzerothGuildFinder/`; use the label `no-docs-needed` only for pure refactors or tests.
 - The wiki is **never edited on GitHub**: it is published from `docs/wiki/` after every merge ([ADR 0014](docs/adr/0014-github-wiki-generated-from-docs-wiki.md)).
-- `main` is protected: the checks `Tests` and `Docs rule` must be green; pull requests are squash merged.
+- `main` is protected: the check `Docs rule` must be green; pull requests are squash merged. No workflow runs the tests: the checks of section 4 are run on your computer.
 - The maintainer's steps are shipped with `tools/ship_step.py` ([ADR 0013](docs/adr/0013-git-flow-and-automated-shipping.md)).
 - A pull request that fixes an issue says `Closes #N`.
 

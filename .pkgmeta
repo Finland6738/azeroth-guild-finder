@@ -1,6 +1,6 @@
 package-as: AzerothGuildFinder
 
-# One source of truth for library versions: tools/fetch_libs.py reads this block for local development and CI;
+# One source of truth for library versions: tools/fetch_libs.py reads this block for local development;
 # the BigWigs packager reads it for releases. Each entry is a whole repository at a tag.
 externals:
   AzerothGuildFinder/Libs/Ace3:

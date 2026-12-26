@@ -1,4 +1,4 @@
-"""Documentation checks run by CI (job "Tests") and before every PR (ADR 0015).
+"""Documentation checks, run before every PR (ADR 0015).
 
   1. Every relative link in a tracked Markdown file points to an existing file (anchors are not checked).
   2. Every page of docs/wiki/ is listed in docs/wiki/_Sidebar.md, and wiki links ([[Text|Page]] or (Page)) resolve.

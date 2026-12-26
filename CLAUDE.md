@@ -14,10 +14,10 @@ For every milestone step or fix:
 
 1. Branch from an up-to-date `main`: `step/m<N>-<name>` (or `fix/…`, `docs/…`, `chore/…`). Never commit to `main`.
 2. Do the work. In the same branch update `CHANGELOG.md`, the affected specs/ADRs (and the ADR index), `README.md` + `README.it.md` when features or status change, and `docs/wiki/` for anything user-visible.
-3. Run `python -I -X utf8 tools/check_docs.py` (plus the addon tests once they exist).
+3. Run `python -I -X utf8 tools/check_docs.py` plus `python -I -X utf8 tools/check_package.py` and the addon tests `python -X utf8 Tests/run_tests.py`.
 4. Write the pull request body (what and why, what was **not** verified in the real client) and ship **without asking**:
    `python -I -X utf8 tools/ship_step.py --title "M<N>: <summary>" --body-file <file> --commit "<message>"`
-   It pushes, opens the PR, waits for CI and squash merges. If it stops, leave the PR open and report why.
+   It runs those checks, pushes, opens the PR, waits for the checks of the PR (the Docs rule; **no workflow runs the tests**, they run on this computer) and squash merges. If it stops, leave the PR open and report why.
 5. The wiki is published by the `Wiki sync` workflow after the merge: never edit the wiki on GitHub.
 
 Do not decide alone what belongs to the owner (licence, names, scope, deleting their data): ask, or open an issue with the options.
